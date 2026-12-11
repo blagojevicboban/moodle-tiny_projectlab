@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 (not released)
+
+- Earned value, Pareto and control chart presets in the dialog; an earned value exercise opens ready to be tried.
+
 ## 0.5.0 (not released)
 
 - Card, Scrum, Kanban and user story exercises in the dialog; choosing one lets students try it on the page.
