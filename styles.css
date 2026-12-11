@@ -1,0 +1,9 @@
+.tiny-projectlab-settings {
+    display: grid;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.tiny-projectlab-preview {
+    min-height: 4rem;
+}
