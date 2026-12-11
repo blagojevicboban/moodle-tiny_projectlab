@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0 (not released)
+
+- Risk, Monte Carlo, make or buy and vendor matrix presets in the dialog; the exercises open ready to be tried.
+
 ## 0.6.0 (not released)
 
 - Earned value, Pareto and control chart presets in the dialog; an earned value exercise opens ready to be tried.
