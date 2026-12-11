@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 (not released)
+
+- Card, Scrum, Kanban and user story exercises in the dialog; choosing one lets students try it on the page.
+
 ## 0.4.0 (not released)
 
 - Ready and blank work breakdown structures and schedules in the dialog.

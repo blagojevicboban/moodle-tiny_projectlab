@@ -90,8 +90,8 @@ export const openDialog = async(editor, existingNode = null) => {
     };
 
     root.addEventListener('change', (e) => {
-        // An empty canvas is there to be drawn on.
-        if (e.target === field('preset') && field('preset').value.endsWith('-blank')) {
+        // An empty canvas is there to be drawn on, and a process exercise to be tried: its preview shows the solution.
+        if (e.target === field('preset') && /-blank$|^(cards|scrum|kanban|story)-/.test(field('preset').value)) {
             field('edit').checked = true;
         }
         if (e.target.matches('[data-setting]')) {
