@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0 (not released)
+
+- Stakeholder, change request and form presets in the dialog; the exercises open ready to be tried.
+
 ## 0.7.0 (not released)
 
 - Risk, Monte Carlo, make or buy and vendor matrix presets in the dialog; the exercises open ready to be tried.
