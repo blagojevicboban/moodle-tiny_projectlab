@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 (not released)
+
+- Ready and blank work breakdown structures and schedules in the dialog.
+
 ## 0.3.0 (not released)
 
 - Ready and blank sequence, activity, component and deployment diagrams in the dialog.
