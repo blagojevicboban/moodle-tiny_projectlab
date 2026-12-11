@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 (not released)
+
+- Ready and blank sequence, activity, component and deployment diagrams in the dialog.
+
 ## 0.2.0 (not released)
 
 - Use case and blank diagrams, and the choice that students can draw on the diagram.
