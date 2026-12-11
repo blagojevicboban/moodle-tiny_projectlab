@@ -17,7 +17,7 @@
 {{!
     @template tiny_projectlab/dialog
 
-    Body of the ProjectLab dialog in TinyMCE: ready diagram, title and a preview.
+    Body of the ProjectLab dialog in TinyMCE: ready diagram, title, edit mode and a preview.
 
     @copyright  2026 Boban Blagojević
     @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -25,11 +25,13 @@
     Context variables required for this template:
     * presets - id, name, selected
     * title - title the teacher set, or empty
+    * edit - students can draw on the diagram
 
     Example context (json):
     {
         "presets": [{"id": "uml-class-library", "name": "Class diagram: library", "selected": true}],
-        "title": ""
+        "title": "",
+        "edit": false
     }
 }}
 <div class="tiny-projectlab-dialog">
@@ -48,6 +50,11 @@
             <input type="text" class="form-control" id="tiny-projectlab-title" data-setting="title" value="{{title}}"
                 maxlength="200" placeholder="{{#str}}titlehelp, tiny_projectlab{{/str}}">
         </div>
+    </div>
+    <div class="form-check mb-2">
+        <input type="checkbox" class="form-check-input" id="tiny-projectlab-edit" data-setting="edit"
+            {{#edit}}checked{{/edit}}>
+        <label class="form-check-label" for="tiny-projectlab-edit">{{#str}}editlabel, tiny_projectlab{{/str}}</label>
     </div>
     <h3 class="h6">{{#str}}previewlabel, tiny_projectlab{{/str}}</h3>
     <div class="tiny-projectlab-preview" data-region="preview"></div>

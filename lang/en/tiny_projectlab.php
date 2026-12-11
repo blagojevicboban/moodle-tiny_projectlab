@@ -24,6 +24,7 @@
 
 $string['buttontitle'] = 'Insert a ProjectLab diagram';
 $string['dialogtitle'] = 'ProjectLab diagram';
+$string['editlabel'] = 'Students can draw on it (the diagram opens in the editor)';
 $string['error_invalid'] = 'Choose a diagram.';
 $string['insert'] = 'Insert';
 $string['keepdiagram'] = 'Keep the current diagram';

@@ -14,7 +14,8 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * The ProjectLab dialog in TinyMCE: choose a ready diagram, set a title, see it, insert or edit.
+ * The ProjectLab dialog in TinyMCE: choose a ready diagram or an empty canvas, set a title, let students draw on it,
+ * see it, insert or edit.
  *
  * @module     tiny_projectlab/ui
  * @copyright  2026 Boban Blagojević
@@ -36,7 +37,7 @@ const KEYS = ['dialogtitle', 'insert', 'update', 'placeholder', 'error_invalid',
 /**
  * The strings and the template context of the dialog.
  *
- * @param {{preset: string, config: (string|null), title: string}} current
+ * @param {{preset: string, config: (string|null), title: string, edit: boolean}} current
  * @returns {Promise<{strings: Object, context: Object}>}
  */
 const prepare = async(current) => {
@@ -49,7 +50,7 @@ const prepare = async(current) => {
     if (current.config !== null) {
         presets.unshift({id: '', name: strings.keepdiagram, selected: true});
     }
-    return {strings, context: {presets, title: current.title}};
+    return {strings, context: {presets, title: current.title, edit: current.edit}};
 };
 
 /**
@@ -64,6 +65,7 @@ export const openDialog = async(editor, existingNode = null) => {
         preset: existingNode?.getAttribute('data-preset') || '',
         config: existingNode?.getAttribute('data-config') ?? null,
         title: existingNode?.getAttribute('data-title') || '',
+        edit: existingNode?.getAttribute('data-mode') === 'edit',
     };
     const {strings, context} = await prepare(current);
     const body = await Templates.render('tiny_projectlab/dialog', context);
@@ -73,7 +75,8 @@ export const openDialog = async(editor, existingNode = null) => {
     const field = (name) => root.querySelector(`[data-setting="${name}"]`);
     const build = (placeholder) => {
         const preset = field('preset').value;
-        return buildEmbedHtml({preset, config: preset ? null : current.config, title: field('title').value}, placeholder);
+        return buildEmbedHtml({preset, config: preset ? null : current.config, title: field('title').value,
+            edit: field('edit').checked}, placeholder);
     };
 
     // Show the exercise as students will see it.
@@ -81,10 +84,16 @@ export const openDialog = async(editor, existingNode = null) => {
         const host = root.querySelector('[data-region="preview"]');
         const embed = build('');
         host.innerHTML = embed.ok ? embed.html : '';
+        // The preview only shows the diagram: no editor inside the dialog.
+        host.querySelector('[data-mode]')?.removeAttribute('data-mode');
         renderEmbeds();
     };
 
     root.addEventListener('change', (e) => {
+        // An empty canvas is there to be drawn on.
+        if (e.target === field('preset') && field('preset').value.endsWith('-blank')) {
+            field('edit').checked = true;
+        }
         if (e.target.matches('[data-setting]')) {
             preview();
         }

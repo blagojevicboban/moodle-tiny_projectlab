@@ -24,6 +24,7 @@
 
 $string['buttontitle'] = 'Umetni ProjectLab dijagram';
 $string['dialogtitle'] = 'ProjectLab dijagram';
+$string['editlabel'] = 'Učenici mogu da crtaju (dijagram se otvara u uređivaču)';
 $string['error_invalid'] = 'Izaberite dijagram.';
 $string['insert'] = 'Umetni';
 $string['keepdiagram'] = 'Zadrži postojeći dijagram';

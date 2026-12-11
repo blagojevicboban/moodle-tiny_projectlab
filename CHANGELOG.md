@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 (not released)
+
+- Use case and blank diagrams, and the choice that students can draw on the diagram.
+
 ## 0.1.0 (not released)
 
 - Phase 0: TinyMCE button and dialog that inserts a ready diagram with a title.

@@ -36,6 +36,12 @@ test('the attributes cannot be closed by the title or the diagram', () => {
     assert.equal(escapeHtmlAttr(`<>"'&`), '&lt;&gt;&quot;&#39;&amp;');
 });
 
+test('students can draw on the diagram', () => {
+    const r = buildEmbedHtml({preset: 'uml-class-blank', edit: true}, 'x');
+    assert.equal(r.html, '<div class="projectlab-embed" data-projectlab="1" data-preset="uml-class-blank"' +
+        ' data-mode="edit"><p>x</p></div>');
+});
+
 test('a bad preset name is refused', () => {
     assert.equal(buildEmbedHtml({preset: '"x'}, '').ok, false);
     assert.equal(buildEmbedHtml({}, '').ok, false);
