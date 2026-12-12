@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.8.0 (not released)
+## 0.9.0 (not released)
+
+- Version number only; the dialog is unchanged.
 
 - Stakeholder, change request and form presets in the dialog; the exercises open ready to be tried.
 
