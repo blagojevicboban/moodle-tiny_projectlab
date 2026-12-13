@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.0
+
+- First stable release, with the filter and the question type 1.0.0. The dialog is unchanged.
+
 ## 0.9.0 (not released)
 
 - Version number only; the dialog is unchanged.
