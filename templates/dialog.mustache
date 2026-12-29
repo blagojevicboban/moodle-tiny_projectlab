@@ -17,21 +17,30 @@
 {{!
     @template tiny_projectlab/dialog
 
-    Body of the ProjectLab dialog in TinyMCE: ready diagram, title, edit mode and a preview.
+    Body of the ProjectLab dialog in TinyMCE: grouped ready diagrams, title, edit/team mode and a preview.
 
     @copyright  2026 Boban Blagojević
     @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
     Context variables required for this template:
-    * presets - id, name, selected
+    * keep - optional option to keep the current inline diagram (id, name, selected)
+    * groups - array of preset groups (label, items: [{id, name, selected}])
     * title - title the teacher set, or empty
     * edit - students can draw on the diagram
+    * team - optional shared team key for group work
 
     Example context (json):
     {
-        "presets": [{"id": "uml-class-library", "name": "Class diagram: library", "selected": true}],
+        "keep": null,
+        "groups": [
+            {
+                "label": "UML diagrams",
+                "items": [{"id": "uml-class-library", "name": "Class diagram: library", "selected": true}]
+            }
+        ],
         "title": "",
-        "edit": false
+        "edit": false,
+        "team": ""
     }
 }}
 <div class="tiny-projectlab-dialog">
@@ -40,9 +49,16 @@
         <div>
             <label for="tiny-projectlab-preset">{{#str}}presetlabel, tiny_projectlab{{/str}}</label>
             <select class="custom-select form-select" id="tiny-projectlab-preset" data-setting="preset">
-                {{#presets}}
+                {{#keep}}
                 <option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>
-                {{/presets}}
+                {{/keep}}
+                {{#groups}}
+                <optgroup label="{{label}}">
+                    {{#items}}
+                    <option value="{{id}}" {{#selected}}selected{{/selected}}>{{name}}</option>
+                    {{/items}}
+                </optgroup>
+                {{/groups}}
             </select>
         </div>
         <div>
@@ -55,6 +71,11 @@
         <input type="checkbox" class="form-check-input" id="tiny-projectlab-edit" data-setting="edit"
             {{#edit}}checked{{/edit}}>
         <label class="form-check-label" for="tiny-projectlab-edit">{{#str}}editlabel, tiny_projectlab{{/str}}</label>
+    </div>
+    <div class="mb-2">
+        <label for="tiny-projectlab-team">{{#str}}teamlabel, tiny_projectlab{{/str}}</label>
+        <input type="text" class="form-control" id="tiny-projectlab-team" data-setting="team" value="{{team}}"
+            maxlength="64" placeholder="{{#str}}teamhelp, tiny_projectlab{{/str}}">
     </div>
     <h3 class="h6">{{#str}}previewlabel, tiny_projectlab{{/str}}</h3>
     <div class="tiny-projectlab-preview" data-region="preview"></div>

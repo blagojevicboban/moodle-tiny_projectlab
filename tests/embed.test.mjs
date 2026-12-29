@@ -21,7 +21,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildEmbedHtml, escapeHtmlAttr} from '../amd/src/embed.js';
+import {buildEmbedHtml, escapeHtmlAttr} from '../amd/src/embed-lazy.js';
 
 test('a ready diagram with a title', () => {
     const r = buildEmbedHtml({preset: 'uml-class-library', title: ' Library '}, 'ProjectLab <exercise>');
@@ -45,4 +45,12 @@ test('students can draw on the diagram', () => {
 test('a bad preset name is refused', () => {
     assert.equal(buildEmbedHtml({preset: '"x'}, '').ok, false);
     assert.equal(buildEmbedHtml({}, '').ok, false);
+});
+
+test('a team key adds data-team and implies edit mode', () => {
+    const r = buildEmbedHtml({preset: 'uml-class-blank', team: ' project_1 '}, 'x');
+    assert.equal(r.ok, true);
+    assert.equal(r.html, '<div class="projectlab-embed" data-projectlab="1" data-preset="uml-class-blank"' +
+        ' data-mode="edit" data-team="project_1"><p>x</p></div>');
+    assert.equal(buildEmbedHtml({preset: 'uml-class-blank', team: 'bad key!'}, 'x').ok, false);
 });

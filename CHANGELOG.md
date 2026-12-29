@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 - 2026-12-30
+
+- Added team work key (`data-team`) input in the TinyMCE dialog (automatically enables edit mode).
+- Grouped all 66 presets into 6 topic `<optgroup>` sections in the dialog picker.
+- Moved `ui` and `embed` AMD modules to lazy loading (`*-lazy.js`), reducing global `first.js` contribution.
+- Added Behat test (`tests/behat/insert_exercise.feature`) and updated Node unit tests for `data-team`.
+- Requires `filter_projectlab` 2026123000 (1.1.0).
+
 ## 1.0.0
 
 - First stable release, with the filter and the question type 1.0.0. The dialog is unchanged.

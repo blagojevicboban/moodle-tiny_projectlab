@@ -23,8 +23,14 @@
  */
 
 import {getStrings} from 'core/str';
+import Notification from 'core/notification';
 import {component, buttonName, menuItemName, icon, iconSvg} from './common';
-import {open} from './ui';
+
+const openLazy = (editor, embed = null) => {
+    import('tiny_projectlab/ui-lazy')
+        .then((mod) => mod.open(editor, embed))
+        .catch(Notification.exception);
+};
 
 /**
  * The ProjectLab embed that contains a node, if any.
@@ -53,14 +59,14 @@ export const getSetup = async() => {
     return (editor) => {
         editor.ui.registry.addIcon(icon, iconSvg);
         // The button edits the selected exercise, or inserts a new one.
-        const action = () => open(editor, findEmbed(editor.selection.getNode()));
+        const action = () => openLazy(editor, findEmbed(editor.selection.getNode()));
         editor.ui.registry.addButton(buttonName, {icon, tooltip: buttonTitle, onAction: action});
         editor.ui.registry.addMenuItem(menuItemName, {icon, text: menuTitle, onAction: action});
         editor.on('dblclick', (e) => {
             const embed = findEmbed(e.target);
             if (embed) {
                 editor.selection.select(embed);
-                open(editor, embed);
+                openLazy(editor, embed);
             }
         });
     };

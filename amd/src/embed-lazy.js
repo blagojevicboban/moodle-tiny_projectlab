@@ -16,7 +16,7 @@
 /**
  * Pure embed HTML builder for tiny_projectlab.
  *
- * @module     tiny_projectlab/embed
+ * @module     tiny_projectlab/embed-lazy
  * @copyright  2026 Boban Blagojević
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -40,12 +40,12 @@ export const escapeHtmlAttr = (value) => String(value)
 /**
  * Build the embed markup from a preset name, or from a diagram the exercise already carries.
  *
- * @param {{preset: string, config: (string|null), title: string, edit: boolean=}} settings config wins over preset;
- *      edit: the diagram opens in the editor
+ * @param {{preset: string, config: (string|null), title: string, edit: boolean=, team: string=}} settings config wins over preset;
+ *      edit: the diagram opens in the editor; team: shared group key (implies edit)
  * @param {string} placeholderText text shown when the filter is off
  * @returns {{ok: boolean, html?: string}}
  */
-export const buildEmbedHtml = ({preset = '', config = null, title = '', edit = false}, placeholderText) => {
+export const buildEmbedHtml = ({preset = '', config = null, title = '', edit = false, team = ''}, placeholderText) => {
     let source;
     if (config !== null) {
         source = `data-config="${escapeHtmlAttr(config)}"`;
@@ -54,10 +54,15 @@ export const buildEmbedHtml = ({preset = '', config = null, title = '', edit = f
     } else {
         return {ok: false};
     }
+    const teamKey = String(team || '').trim();
+    if (teamKey !== '' && !/^[A-Za-z0-9_.-]{1,64}$/.test(teamKey)) {
+        return {ok: false};
+    }
     const name = title.trim().slice(0, MAX_TITLE);
     const titled = name ? ` data-title="${escapeHtmlAttr(name)}"` : '';
-    const mode = edit ? ' data-mode="edit"' : '';
-    const html = `<div class="projectlab-embed" data-projectlab="1" ${source}${titled}${mode}>` +
+    const mode = (edit || teamKey !== '') ? ' data-mode="edit"' : '';
+    const teamed = teamKey !== '' ? ` data-team="${escapeHtmlAttr(teamKey)}"` : '';
+    const html = `<div class="projectlab-embed" data-projectlab="1" ${source}${titled}${mode}${teamed}>` +
         `<p>${escapeHtmlAttr(placeholderText)}</p></div>`;
     return {ok: true, html};
 };
