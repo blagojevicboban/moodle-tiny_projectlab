@@ -28,7 +28,7 @@ import {component, buttonName, menuItemName, icon, iconSvg} from './common';
 
 const openLazy = (editor, embed = null) => {
     import('tiny_projectlab/ui-lazy')
-        .then((mod) => mod.open(editor, embed))
+        .then((mod) => mod.openDialog(editor, embed))
         .catch(Notification.exception);
 };
 

@@ -23,4 +23,3 @@ Feature: Insert a ProjectLab exercise using TinyMCE
     Then ".tiny-projectlab-dialog" "css_element" should be visible
     And "#tiny-projectlab-preset optgroup" "css_element" should exist
     And "#tiny-projectlab-team" "css_element" should exist
-
