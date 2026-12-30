@@ -6,7 +6,7 @@
 - Grouped all 66 presets into 6 topic `<optgroup>` sections in the dialog picker.
 - Moved `ui` and `embed` AMD modules to lazy loading (`*-lazy.js`), reducing global `first.js` contribution.
 - Added Behat test (`tests/behat/insert_exercise.feature`) and updated Node unit tests for `data-team`.
-- Requires `filter_projectlab` 2026123000 (1.1.0).
+- Requires `filter_projectlab` 2026123001 (1.1.0).
 
 ## 1.0.0
 

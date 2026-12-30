@@ -51,7 +51,7 @@ const GROUPS = [
     },
     {
         key: 'group_riskprocure',
-        test: (id) => /^(risk|montecarlo|makebuy|vendors-library)|^cards-(risk-response|contracts)$/.test(id),
+        test: (id) => /^(risk|montecarlo|makebuy|vendors-library)|^cards-(risk-response|contracts)$|^form-procurement$/.test(id),
     },
     {key: 'group_govern', test: () => true},
 ];
