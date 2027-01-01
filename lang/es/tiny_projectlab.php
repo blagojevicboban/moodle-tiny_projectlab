@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $string['buttontitle'] = 'Insertar diagrama ProjectLab';
 $string['dialogtitle'] = 'Diagrama ProjectLab';
 $string['editlabel'] = 'Los estudiantes pueden dibujar en él (el diagrama se abre en el editor)';
-$string['error_invalid'] = 'Elige un diagrama y usa solo letras, dígitos, _, - o . en la clave de equipo.';
+$string['error_invalid'] = 'Elija un diagrama y use solo letras, dígitos, _, - o . en la clave de equipo.';
 $string['group_agile'] = 'Proceso, Scrum, Kanban e historias de usuario';
 $string['group_costquality'] = 'Coste y calidad';
 $string['group_govern'] = 'Interesados, cambios y documentos';
@@ -41,7 +41,7 @@ $string['placeholder'] = 'Diagrama ProjectLab (visible cuando el filtro ProjectL
 $string['pluginname'] = 'ProjectLab';
 $string['presetlabel'] = 'Diagrama';
 $string['previewlabel'] = 'Vista previa';
-$string['privacy:metadata'] = 'El complemento TinyMCE de ProjectLab no almacena ningún dato personal.';
+$string['privacy:metadata'] = 'La extensión TinyMCE de ProjectLab no almacena ningún dato personal.';
 $string['projectlab:viewplugin'] = 'Usar el botón ProjectLab en el editor TinyMCE';
 $string['teamhelp'] = 'Clave opcional (p. ej. proyecto1) para compartir un modelo UML/WBS/cronograma por grupo del curso';
 $string['teamlabel'] = 'Clave de trabajo en equipo';
